@@ -1,5 +1,29 @@
 # DrainRank
 
+![DrainRank project banner](docs/banner.svg)
+
+Built for Sustainathon 2.0 as a multi-client civic-tech prototype. Our goal was to make drainage maintenance easier to prioritize, assign and verify. My main contribution was the municipal web dashboard.
+
+```mermaid
+flowchart LR
+  A[Citizen Flutter app] --> B[Supabase report and task data]
+  B --> C[Municipal dashboard]
+  C --> B
+  B --> D[Field Flutter app]
+  D --> E[Work evidence and review]
+```
+
+The diagram shows the intended shared workflow. Live end-to-end smoke testing and web evidence integration still remain.
+
+### Before showcasing a demo
+
+- Run `npm ci`, `npm test` and `npm run build` in `apps/web/`. These cover the local web code, not Supabase integration.
+- Run `flutter analyze` and `flutter test` in each Flutter application directory; then test on a real or emulated device.
+- Use an isolated test Supabase project with synthetic reports and accounts. Check citizen report submission, dashboard prioritization and task assignment, field task visibility and evidence upload, then the authorized review flow. Dashboard review of field submissions is a known integration gap and must be verified after implementation.
+- Verify role boundaries (citizen, field crew and staff) and private evidence access; do not use live citizen data or publish test credentials.
+
+A passing web build or unit test does not demonstrate a complete multi-client workflow.
+
 DrainRank is a municipal drainage-operations platform for receiving citizen
 reports, ranking drainage assets, assigning inspection and cleaning work,
 capturing field evidence, reviewing that evidence, and monitoring outcomes over
